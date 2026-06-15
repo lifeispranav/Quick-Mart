@@ -63,20 +63,81 @@ Before running this project, ensure you have the following installed on your sys
 
 ## Project Structure
 
-The repository is divided into two main folders:
+The project follows a modern, scalable architecture, cleanly separating the client and server concerns. The backend implements a robust layered architecture (Controllers → Services → Repositories → Models) to ensure maintainability, while the frontend uses a feature-based structure for maximum reusability.
 
-- `/backend`: Contains all the server-side code.
-  - `/src/models`: Database schemas.
-  - `/src/controllers`: Logic for handling API requests.
-  - `/src/routes`: API endpoint definitions.
-  - `/src/middlewares`: Custom middleware functions like authentication guards.
-  - `/src/services`: Business logic and external provider integrations.
+```text
+Quick Mart Monorepo
+├── backend/                     # Node.js / Express Backend
+│   ├── src/
+│   │   ├── ai/                  # AI/LLM integration modules
+│   │   ├── config/              # Environment & Database configurations
+│   │   ├── controllers/         # Request handling & HTTP responses
+│   │   │   ├── admin.controller.js
+│   │   │   ├── auth.controller.js
+│   │   │   ├── blueprint.controller.js
+│   │   │   ├── cart.controller.js
+│   │   │   ├── order.controller.js
+│   │   │   └── product.controller.js
+│   │   ├── middlewares/         # Auth, error handling, rate limiting
+│   │   ├── models/              # Mongoose database schemas
+│   │   │   ├── Blueprint.js
+│   │   │   ├── Order.js
+│   │   │   ├── OtpStore.js
+│   │   │   ├── Product.js
+│   │   │   ├── User.js
+│   │   │   └── ZapWeightConfig.js
+│   │   ├── repositories/        # Database access layer (abstraction)
+│   │   ├── routes/              # API endpoint definitions
+│   │   ├── services/            # Core business logic
+│   │   │   ├── admin.service.js
+│   │   │   ├── auth.service.js
+│   │   │   ├── blueprint.service.js
+│   │   │   ├── order.service.js
+│   │   │   ├── product.service.js
+│   │   │   └── zap.service.js
+│   │   ├── utils/               # Helper functions & constants
+│   │   └── validations/         # Zod schemas for payload validation
+│   ├── scripts/                 # Seeding & utility scripts
+│   ├── package.json
+│   └── server.js                # Application entry point
+│
+└── frontend/                    # React / Vite Frontend
+    ├── src/
+    │   ├── assets/              # Static media & icons
+    │   ├── components/          # Reusable UI components
+    │   │   └── common/
+    │   ├── hooks/               # Custom React hooks
+    │   ├── pages/               # Distinct views
+    │   │   ├── admin/           # Admin Dashboard views
+    │   │   ├── Auth.jsx
+    │   │   ├── CartReview.jsx
+    │   │   ├── Checkout.jsx
+    │   │   ├── Home.jsx
+    │   │   ├── OrderTracking.jsx
+    │   │   ├── Payment.jsx
+    │   │   ├── ProductDetail.jsx
+    │   │   ├── Profile.jsx
+    │   │   ├── SwipeInterface.jsx
+    │   │   └── ZapResult.jsx
+    │   ├── services/            # Axios API client
+    │   │   └── api.js
+    │   ├── store/               # Zustand global state
+    │   │   ├── authStore.js
+    │   │   ├── cartStore.js
+    │   │   └── toastStore.js
+    │   ├── utils/               # Formatting & helpers
+    │   ├── App.jsx              # Main router & layout wrapper
+    │   ├── main.jsx             # React DOM rendering entry
+    │   └── index.css            # Global styling
+    ├── index.html
+    ├── package.json
+    └── vite.config.js
+```
 
-- `/frontend`: Contains all the client-side code.
-  - `/src/components`: Reusable UI components.
-  - `/src/pages`: Distinct application views (Home, Cart, Checkout, Admin, etc.).
-  - `/src/store`: State management files.
-  - `/src/services`: API client functions to communicate with the backend.
+### Architecture Highlights
+- **Layered Backend:** Business logic (Services) is strictly separated from HTTP transport (Controllers) and Database operations (Repositories), ensuring the system can easily scale and be unit tested.
+- **Global State Management:** The frontend utilizes Zustand for lightweight, boilerplate-free state management, enabling high performance across the storefront and admin panels.
+- **Security First:** Includes JWT-based authentication guards, Zod payload validation, and secure middleware execution.
 
 ## Key Components
 
